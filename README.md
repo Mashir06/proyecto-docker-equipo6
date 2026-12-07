@@ -93,3 +93,7 @@ Alternativa (puerto ocupado): `sudo ss -tulpn | grep 8080` muestra qué proceso 
 docker compose down        # elimina contenedores y red; los datos se conservan en el volumen
 docker compose down -v     # ⚠ también borra el volumen = se pierden TODAS las citas
 ```
+
+## Nota sobre los últimos cambios
+
+Antes de la presentación el equipo intentó añadir unas últimas funciones de prueba (`.dockerignore`, editar/eliminar citas y estado de la cita; PR #1 y #2). Según el equipo, no funcionaron como se esperaba y traían más problemas, así que se revirtieron (PR #3). El historial se conserva y el proyecto queda en la versión estable anterior.
