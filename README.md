@@ -47,7 +47,7 @@ proyecto-docker-equipo6/
 ## Levantar el proyecto desde cero
 
 ```bash
-git clone <URL_DEL_REPO> proyecto-docker-equipo6
+git clone https://github.com/Mashir06/proyecto-docker-equipo6.git proyecto-docker-equipo6
 cd proyecto-docker-equipo6
 cp .env.example .env
 nano .env                       # cambiar las contraseñas
