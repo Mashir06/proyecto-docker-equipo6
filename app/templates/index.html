@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Agenda de Citas - Equipo 6</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 2rem auto; }
+    form { display: grid; gap: .5rem; max-width: 400px; margin-bottom: 2rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: .4rem; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Agenda de Citas</h1>
+  <form method="post" action="/citas">
+    <label>Nombre del solicitante <input name="solicitante" required maxlength="100"></label>
+    <label>Motivo de la cita <input name="motivo" required maxlength="255"></label>
+    <label>Fecha <input type="date" name="fecha" required></label>
+    <label>Hora <input type="time" name="hora" required></label>
+    <button type="submit">Registrar cita</button>
+  </form>
+
+  <h2>Citas registradas ({{ citas|length }})</h2>
+  <table>
+    <tr><th>#</th><th>Solicitante</th><th>Motivo</th><th>Fecha</th><th>Hora</th></tr>
+    {% for c in citas %}
+    <tr><td>{{ c.id }}</td><td>{{ c.solicitante }}</td><td>{{ c.motivo }}</td><td>{{ c.fecha }}</td><td>{{ c.hora }}</td></tr>
+    {% else %}
+    <tr><td colspan="5">No hay citas registradas.</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

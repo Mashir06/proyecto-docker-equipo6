@@ -1,0 +1,45 @@
+services:
+  web:
+    build: .
+    image: agenda-citas:1.0
+    ports:
+      - "8080:5000"          # host:contenedor -> único puerto publicado
+    environment:
+      DB_HOST: db            # nombre del servicio, no localhost ni IP
+      DB_PORT: ${DB_PORT}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy   # espera a que MariaDB esté lista
+    networks:
+      - red_interna
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    # Sin "ports": el 3306 NO se publica al host, solo es accesible en red_interna
+    volumes:
+      - datos_mariadb:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - red_interna
+    restart: unless-stopped
+
+networks:
+  red_interna:
+    driver: bridge
+
+volumes:
+  datos_mariadb:
