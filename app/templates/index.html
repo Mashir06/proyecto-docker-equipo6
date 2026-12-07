@@ -8,6 +8,9 @@
     form { display: grid; gap: .5rem; max-width: 400px; margin-bottom: 2rem; }
     table { border-collapse: collapse; width: 100%; }
     th, td { border: 1px solid #ccc; padding: .4rem; text-align: left; }
+      nav a { margin-right: .75rem; }
+    nav a.activo { font-weight: bold; }
+    td form { margin: 0; display: inline; }
   </style>
 </head>
 <body>
@@ -21,12 +24,18 @@
   </form>
 
   <h2>Citas registradas ({{ citas|length }})</h2>
+  <nav>
+    <a href="/" class="{{ 'activo' if not filtro }}">Todas</a>
+    {% for e in estados %}<a href="/?estado={{ e }}" class="{{ 'activo' if filtro == e }}">{{ e|capitalize }}</a>{% endfor %}
+  </nav>
   <table>
-    <tr><th>#</th><th>Solicitante</th><th>Motivo</th><th>Fecha</th><th>Hora</th></tr>
+    <tr><th>#</th><th>Solicitante</th><th>Motivo</th><th>Fecha</th><th>Hora</th><th>Estado</th><th>Acciones</th></tr>
     {% for c in citas %}
-    <tr><td>{{ c.id }}</td><td>{{ c.solicitante }}</td><td>{{ c.motivo }}</td><td>{{ c.fecha }}</td><td>{{ c.hora }}</td></tr>
+    <tr><td>{{ c.id }}</td><td>{{ c.solicitante }}</td><td>{{ c.motivo }}</td><td>{{ c.fecha }}</td><td>{{ c.hora }}</td><td>{{ c.estado }}</td>
+      <td><a href="/citas/{{ c.id }}/editar">Editar</a>
+        <form method="post" action="/citas/{{ c.id }}/eliminar" onsubmit="return confirm('¿Eliminar la cita #{{ c.id }}?')"><button type="submit">Eliminar</button></form></td></tr>
     {% else %}
-    <tr><td colspan="5">No hay citas registradas.</td></tr>
+    <tr><td colspan="7">No hay citas registradas.</td></tr>
     {% endfor %}
   </table>
 </body>
