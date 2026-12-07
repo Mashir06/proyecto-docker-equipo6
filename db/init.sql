@@ -5,6 +5,5 @@ CREATE TABLE IF NOT EXISTS citas (
   motivo VARCHAR(255) NOT NULL,
   fecha DATE NOT NULL,
   hora TIME NOT NULL,
-  estado ENUM('pendiente','confirmada','cancelada') NOT NULL DEFAULT 'pendiente',
   creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

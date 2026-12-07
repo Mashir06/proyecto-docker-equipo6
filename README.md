@@ -87,19 +87,6 @@ docker compose start db           # corrección
 
 Alternativa (puerto ocupado): `sudo ss -tulpn | grep 8080` muestra qué proceso usa el puerto; se libera o se cambia el mapeo en `compose.yaml`.
 
-## Editar, eliminar y estado de las citas
-
-- Cada fila tiene **Editar** (cambia datos y estado) y **Eliminar** (pide confirmación).
-- Estados: `pendiente` (por defecto), `confirmada`, `cancelada`. Se filtran con los enlaces sobre la tabla (`/?estado=confirmada`).
-
-### Migración si ya tienes datos
-
-`init.sql` solo corre con el volumen vacío. Para añadir la columna `estado` sin perder citas:
-
-```bash
-docker compose exec db mariadb -u agenda_user -p agenda -e "ALTER TABLE citas ADD COLUMN estado ENUM('pendiente','confirmada','cancelada') NOT NULL DEFAULT 'pendiente';"
-```
-
 ## Detener
 
 ```bash
